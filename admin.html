@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Administrador - Escala</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Header -->
+  <header class="bg-indigo-600 text-white p-4 shadow">
+    <h1 class="text-xl font-bold">Painel do Administrador</h1>
+    <p class="text-sm opacity-90">Gerencie as disponibilidades e a escala</p>
+  </header>
+
+  <!-- Disponibilidades -->
+  <section class="p-4">
+    <h2 class="text-lg font-semibold mb-3">Disponibilidades dos Participantes</h2>
+    <div class="bg-white rounded-xl shadow p-3 overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b">
+            <th class="py-2">Nome</th>
+            <th>Semana 1</th>
+            <th>Semana 2</th>
+            <th>Semana 3</th>
+            <th>Semana 4</th>
+            <th>Obs.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b">
+            <td class="py-2">João</td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>Prefere louvor</td>
+          </tr>
+          <tr class="border-b">
+            <td class="py-2">Ana</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>Pode pregação</td>
+          </tr>
+          <tr>
+            <td class="py-2">Maria</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Gerar Escala -->
+  <section class="p-4">
+    <button onclick="gerarEscala()" class="w-full py-2 rounded-xl bg-indigo-600 text-white font-semibold shadow hover:bg-indigo-700">
+      Gerar Escala Automática
+    </button>
+  </section>
+
+  <!-- Escala Final -->
+  <section class="p-4">
+    <h2 class="text-lg font-semibold mb-3">Escala Final (editável)</h2>
+    <div class="bg-white rounded-xl shadow p-3 overflow-x-auto">
+      <table id="escala-final" class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b">
+            <th class="py-2">Data</th>
+            <th>Atividade</th>
+            <th>Responsável</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b">
+            <td class="py-2">05/10</td>
+            <td contenteditable="true">Louvor</td>
+            <td contenteditable="true">João</td>
+          </tr>
+          <tr class="border-b">
+            <td class="py-2">12/10</td>
+            <td contenteditable="true">Pregação</td>
+            <td contenteditable="true">Ana</td>
+          </tr>
+          <tr>
+            <td class="py-2">19/10</td>
+            <td contenteditable="true">Louvor</td>
+            <td contenteditable="true">Maria</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button onclick="publicarEscala()" class="mt-4 w-full py-2 rounded-xl bg-green-600 text-white font-semibold shadow hover:bg-green-700">
+      Publicar Escala
+    </button>
+  </section>
+
+  <!-- Script -->
+  <script>
+    function gerarEscala() {
+      alert("🔧 A lógica de geração automática será adicionada aqui (ex.: equilibrar vozes, dirigentes etc).");
+    }
+
+    function publicarEscala() {
+      const tabela = document.querySelectorAll("#escala-final tbody tr");
+      const dados = [];
+      tabela.forEach(row => {
+        const cols = row.querySelectorAll("td");
+        dados.push({
+          data: cols[0].innerText,
+          atividade: cols[1].innerText,
+          responsavel: cols[2].innerText
+        });
+      });
+      localStorage.setItem("escalaFinal", JSON.stringify(dados));
+      alert("📢 Escala publicada com sucesso!");
+    }
+  </script>
+</body>
+</html>
